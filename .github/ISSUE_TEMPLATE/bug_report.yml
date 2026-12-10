@@ -1,0 +1,21 @@
+name: Bug report
+description: Report a problem using synthetic data.
+body:
+  - type: input
+    id: version
+    attributes:
+      label: App and Android versions
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce with synthetic notifications
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual and expected results
+    validations:
+      required: true

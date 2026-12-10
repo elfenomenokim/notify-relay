@@ -1,0 +1,13 @@
+name: Feature request
+description: Suggest a change to Notify Relay.
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What should change?

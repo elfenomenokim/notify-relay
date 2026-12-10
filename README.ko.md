@@ -1,0 +1,58 @@
+<div align="center">
+
+# Notify Relay
+
+안드로이드 알림을 전달하고, 전달에 성공한 알림 중 지정한 앱의 알림만 지웁니다.
+
+[English](README.md) · Kotlin · Android 8+
+
+[![MIT 라이선스](https://img.shields.io/github/license/elfenomenokim/notify-relay)](LICENSE)
+
+[설치](#설치) · [설정](#설정) · [수신기](#수신기)
+
+</div>
+
+[Message487](https://github.com/andre487/AndroidMessage487)의 비공식 포크입니다. 화면과 재전송 대기열은 그대로 사용합니다.
+기존 웹훅 주소를 쓰면 원래 전달 설정도 바뀌지 않습니다.
+
+## 설치
+
+JDK 21, Android SDK 플랫폼 36, build-tools 36.0.0이 필요합니다.
+
+```sh
+cd app
+./gradlew :app:assembleDebug
+adb install app/build/outputs/apk/debug/app-debug.apk
+```
+
+계속 사용할 앱이라면 릴리스 APK를 직접 서명하세요. 이미 설치한 앱을
+업데이트할 때는 같은 서명 키가 필요합니다.
+
+## 설정
+
+1. Connection 화면에서 직접 관리하는 HTTPS 주소를 입력하세요. 경로는
+   `/webhook/notify-relay`이며, 수신기의 토큰도 함께 입력합니다.
+2. 저장한 다음 안드로이드의 알림 접근을 허용하고 Sources에서 알림 전달을
+   켭니다. 이 전용 경로는 앱 선택 목록과 관계없이 안드로이드에서 전달받은
+   모든 알림의 텍스트를 보냅니다.
+3. Connection의 Send test로 연결을 확인하세요. 무해한 알림으로
+   `keep`과 `clear`를 각각 확인하세요.
+
+알림에는 사적인 메시지가 포함될 수 있습니다. 본인 기기나 사용자가 동의한
+기기에서만 쓰고, 수신기는 허용된 사람만 접근할 수 있게 두세요. 안드로이드가
+내용을 가리거나 전달하지 않는 알림은 앱이 가져오지 못합니다. 시스템이
+지우지 못하게 한 알림과 그룹 요약 알림은 그대로 남습니다.
+
+## 수신기
+
+같은 주소와 토큰으로 POST와 GET을 받습니다.
+
+- POST: `source`, `title`, `text`, `occurred_at`, `event_id`를 읽습니다.
+  저장에 성공했거나 같은 ID가 이미 있을 때만
+  `{"status":"accepted","event_id":"…"}`를 반환합니다.
+- GET: `{"version":1,"rules":{"org.example.app":"clear"}}`처럼 돌려줍니다.
+  규칙이 없거나 새로 받아오지 못했으면 알림을 지우지 않습니다.
+  갱신 주기는 약 15분이고, 전달에 성공한 경우에만 해당 알림을 지웁니다.
+
+테스트는 `cd app && ./gradlew :app:testDebugUnitTest`로 실행합니다.
+원작의 저작권과 MIT 라이선스는 [LICENSE](LICENSE)에 있습니다.
