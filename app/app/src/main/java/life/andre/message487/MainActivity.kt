@@ -2,7 +2,11 @@ package life.andre.message487
 
 import android.os.Bundle
 import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Build
 import androidx.activity.compose.LocalActivity
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.ui.platform.LocalContext
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -68,6 +72,18 @@ internal fun MessageScreen(model: ConnectionViewModel = viewModel(), checkReques
     val apps by model.apps.collectAsStateWithLifecycle()
     var destination by rememberSaveable { mutableStateOf(Destination.OVERVIEW) }
     val application = LocalContext.current.applicationContext as MessageApplication
+    val bluetoothPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
+    LaunchedEffect(settingsLoaded, settings.paused, settings.url, settings.authToken) {
+        val permission = android.Manifest.permission.BLUETOOTH_CONNECT
+        if (Build.VERSION.SDK_INT < 31 || !settingsLoaded || settings.paused || !settings.ready() ||
+            !usesRelayRules(settings.url) || application.checkSelfPermission(permission) == PackageManager.PERMISSION_GRANTED) {
+            return@LaunchedEffect
+        }
+        val configured = withContext(Dispatchers.IO) {
+            application.graph.relayRules.bluetoothDevices(settings).isNotEmpty()
+        }
+        if (configured) bluetoothPermission.launch(permission)
+    }
     var diagnostics by rememberSaveable { mutableStateOf(false) }
     var updates by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(checkRequest) { if (checkRequest > 0) { updates = true; diagnostics = false } }

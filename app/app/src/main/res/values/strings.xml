@@ -72,6 +72,7 @@
     <string name="notification_type">Notification</string>
     <string name="sms_type">SMS</string>
     <string name="test_type">Test</string>
+    <string name="bluetooth_type">Bluetooth</string>
     <string name="test_queued">Test event saved to the queue. Check the journal for its result.</string>
     <string name="overview">Overview</string>
     <string name="connection_nav">Connection</string>

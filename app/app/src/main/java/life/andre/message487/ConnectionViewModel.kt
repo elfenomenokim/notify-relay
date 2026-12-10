@@ -315,6 +315,7 @@ class ConnectionViewModel @JvmOverloads constructor(application: Application,
         if (!validAuthToken(draft.authToken)) { mutableState.value = draft.copy(invalidToken = true); return }
         action(if (sendTest) R.string.test_queued else R.string.saved) {
             graph.settings.update { it.copy(url = url, deviceCode = code, requireAck = draft.requireAck, authToken = draft.authToken) }
+            if (usesRelayRules(url)) graph.scheduler.requestRecovery()
             if (sendTest) graph.enqueueTest(draft.testOptions)
         }
     }

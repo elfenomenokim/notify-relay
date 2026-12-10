@@ -72,6 +72,7 @@
     <string name="notification_type">Уведомление</string>
     <string name="sms_type">SMS</string>
     <string name="test_type">Тест</string>
+    <string name="bluetooth_type">Bluetooth</string>
     <string name="test_queued">Тестовое событие сохранено в очередь. Результат появится в журнале.</string>
     <string name="overview">Обзор</string>
     <string name="connection_nav">Связь</string>

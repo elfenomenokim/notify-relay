@@ -35,9 +35,21 @@ data class MessageEvent(
     val sender: String? = null,
     val images: List<NotificationImage> = emptyList(),
     val channelId: String? = null,
+    val bluetooth: BluetoothTransition? = null,
 ) {
     /** Image bytes are appended separately by QueuedRequest.writeTo to keep the body streaming. */
-    fun toJson(): String = JSONObject()
+    fun toJson(): String = bluetooth?.let {
+        JSONObject()
+            .put("schema_version", 1)
+            .put("event_id", eventId)
+            .put("device_id", deviceId)
+            .put("source_device", it.sourceDevice)
+            .put("type", "bt")
+            .put("event", it.event)
+            .put("device_name", it.deviceName)
+            .put("at", occurredAt)
+            .toString()
+    } ?: JSONObject()
         .put("schema_version", 1)
         .put("event_id", eventId)
         .put("device_id", deviceId)

@@ -44,7 +44,7 @@ android {
         minSdk = 26
         targetSdk = 36
         testInstrumentationRunner = "life.andre.message487.DeviceTestRunner"
-        versionCode = 10
+        versionCode = 11
         versionName = "1.2.1"
         buildConfigField("String", "GIT_COMMIT_HASH", "\"$gitCommitHash\"")
     }

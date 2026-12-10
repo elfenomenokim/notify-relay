@@ -61,6 +61,20 @@ Use the same endpoint and bearer token for both requests:
   notification is successfully delivered, only that posted instance is a
   dismissal candidate. No usable rule or failed delivery means no dismissal.
 
+### Optional Bluetooth state logging
+
+Add an optional `"bluetooth_devices":["Example stereo"]` field to the GET
+response, alongside `rules`. Exact names match ACL connect/disconnect events.
+Grant Android's Nearby Devices permission when prompted. A missing or empty
+list disables Bluetooth capture; the last successful list for this receiver
+is cached so events can be queued even without a network connection.
+Notification forwarding and SMS can both stay off on a Bluetooth-only device.
+
+Bluetooth POSTs use `type: "bt"`, `event: "connected" | "disconnected"`,
+`device_name`, `at` (original UTC timestamp), and `source_device` (Android model),
+plus `event_id` and `device_id`. They use the same ACK and encrypted retry queue
+as notifications. The app never sends the Bluetooth address.
+
 The queued copy remains encrypted on the phone until successful delivery. The
 receiver is responsible for its own storage and retention.
 

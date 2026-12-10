@@ -38,7 +38,9 @@ class MessageGraph internal constructor(private val context: Application) {
     internal val diagnostics get() = (context as MessageApplication).diagnostics
     val settings = SettingsStore(context)
     val outbox = Outbox(context, (context as MessageApplication).payloadCipher)
-    internal val relayRules = RelayRules()
+    internal val relayRules = RelayRules(openPreferences = {
+        context.getSharedPreferences("bluetooth-relay-rules", Context.MODE_PRIVATE)
+    })
     val scheduler by lazy { DeliveryScheduler(context) }
     val captureExecutor = boundedExecutor("message487-notifications", 32)
     internal val smsExecutor = boundedExecutor("message487-sms", 16)
@@ -70,7 +72,7 @@ class MessageGraph internal constructor(private val context: Application) {
             after = pending.last()
         }
         diagnostics.record(DiagnosticEvent.RECOVERY, count = count)
-        if (config.notifications && config.ready()) relayRules.refresh(config)
+        if (config.ready()) relayRules.refresh(config)
     }
 
     fun enqueueTest(options: TestMessageOptions = TestMessageOptions()) {
@@ -107,6 +109,15 @@ class MessageGraph internal constructor(private val context: Application) {
         val manualTest = event.messageType == "test"
         require(config.ready() && !pauseBlocksDelivery(settings.load().paused, manualTest))
         return enqueue(event, config, manualTest = manualTest)
+    }
+
+    internal fun captureBluetooth(transition: BluetoothTransition, timestamp: Long) {
+        val config = settings.load()
+        if (config.paused || !config.ready() || transition.deviceName !in relayRules.bluetoothDevices(config, refreshNow = false)) return
+        enqueue(MessageEvent(
+            config.deviceId, config.deviceCode, AppSource("android.bluetooth", "Bluetooth"),
+            occurredAt = Instant.ofEpochMilli(timestamp).toString(), messageType = "bt", bluetooth = transition,
+        ), config)
     }
 
     fun captureSms(sender: String, text: String, timestamp: Long) {

@@ -83,7 +83,7 @@ private fun EventRow(entry: QueueEntry, onClick: () -> Unit) {
             IconTile(when (entry.type) { "sms" -> Icons.Outlined.Sms; "notification" -> Icons.Outlined.Notifications; else -> Icons.Outlined.Science })
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(5.dp)) {
                 Text(entry.sourceName, style = MaterialTheme.typography.titleSmall)
-                Text(stringResource(when (entry.type) { "sms" -> R.string.sms_type; "notification" -> R.string.notification_type; else -> R.string.test_type }) +
+                Text(stringResource(when (entry.type) { "sms" -> R.string.sms_type; "notification" -> R.string.notification_type; "bt" -> R.string.bluetooth_type; else -> R.string.test_type }) +
                     " · " + remember(entry.createdAt, androidx.compose.ui.platform.LocalConfiguration.current) {
                         DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT).format(Date(entry.createdAt))
                     },
