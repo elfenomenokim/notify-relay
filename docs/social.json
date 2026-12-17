@@ -1,0 +1,17 @@
+{
+  "name": "notify-relay",
+  "sentence": "Android notification forwarding with receiver-controlled dismissal after delivery.",
+  "tag": "KOTLIN · ANDROID 8+",
+  "terminal": [
+    "POST /webhook/notify-relay",
+    "{\"status\":\"accepted\",\"event_id\":\"…\"}",
+    "GET /webhook/notify-relay",
+    "{\"version\":1,\"rules\":",
+    "  {\"org.example.app\":\"clear\"}}"
+  ],
+  "flow": [
+    "The phone posts a notification",
+    "Your receiver stores it once",
+    "A clear rule dismisses it"
+  ]
+}

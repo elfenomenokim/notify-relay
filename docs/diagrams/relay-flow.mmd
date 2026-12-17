@@ -1,0 +1,7 @@
+flowchart TD
+    A["An app posts a notification"] --> B["Notify Relay<br/>encrypted queue, event ID"]
+    B -->|"POST"| C["Your webhook receiver<br/>stores the event once"]
+    C -->|"accepted"| D{"Rule for that app?"}
+    D -->|"clear"| E["The phone dismisses<br/>that one notification"]
+    D -->|"keep or no rule"| F["The notification stays"]
+    C -.->|"GET rules"| D
