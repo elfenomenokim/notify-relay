@@ -53,9 +53,9 @@ MESSAGE487_TEST_ANDROID_VECTORS=1 uv run python -m unittest discover -s scripts/
 
 ## Store listing
 
-[Fastlane metadata](../fastlane/metadata/android) is the canonical store content for both locales,
-shared by F-Droid and Google Play. Upload [icon.png](../fastlane/metadata/android/en-US/images/icon.png)
-and [featureGraphic.png](../fastlane/metadata/android/en-US/images/featureGraphic.png) for Play.
+[Fastlane metadata](https://github.com/andre487/AndroidMessage487/tree/main/fastlane/metadata/android) is the canonical store content for both locales,
+shared by F-Droid and Google Play. Upload [icon.png](https://github.com/andre487/AndroidMessage487/blob/main/fastlane/metadata/android/en-US/images/icon.png)
+and [featureGraphic.png](https://github.com/andre487/AndroidMessage487/blob/main/fastlane/metadata/android/en-US/images/featureGraphic.png) for Play.
 
 Maintain these settings manually in Google Play Console:
 

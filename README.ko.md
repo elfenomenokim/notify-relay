@@ -79,8 +79,8 @@ Notify Relay는 처음부터 새로 만든 앱이 아니라 [Message487](https:/
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/diagrams/relay-flow.ko.dark.svg">
-    <img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/diagrams/relay-flow.ko.light.svg" width="440" alt="앱이 알림을 띄우면 Notify Relay가 대기열에 넣어 보내고 수신기가 한 번만 저장합니다. clear 규칙이 있으면 그 알림만 지우고, 아니면 그대로 둡니다">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/diagrams/relay-flow.ko.dark.png">
+    <img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/diagrams/relay-flow.ko.light.png" width="560" alt="안드로이드 폰에 온 알림은 수신기가 받을 때까지 폰에서 암호화해 대기합니다. 수신기는 한 번만 저장하고 accepted로 답합니다. 규칙이 clear면 폰에서 그 알림 하나만 지우고, 규칙이 없거나 전송에 실패하면 그대로 둡니다.">
   </picture>
 </p>
 

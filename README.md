@@ -82,8 +82,8 @@ Forwarding leaves every notification on the phone, so you read it twice: once wh
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/diagrams/relay-flow.dark.svg">
-    <img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/diagrams/relay-flow.light.svg" width="440" alt="An app posts a notification, Notify Relay queues and posts it, the receiver stores it once; a clear rule dismisses that one notification, anything else leaves it in place">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/diagrams/relay-flow.dark.png">
+    <img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/diagrams/relay-flow.light.png" width="560" alt="A notification arrives on your Android phone and waits there encrypted until your receiver has taken it. The receiver stores it once and answers accepted. With a clear rule only that notification is removed from the phone. Without a rule, or when sending fails, it stays.">
   </picture>
 </p>
 

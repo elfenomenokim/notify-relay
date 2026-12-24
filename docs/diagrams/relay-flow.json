@@ -1,0 +1,51 @@
+{
+ "out": "relay-flow{ko}.{theme}",
+ "width": 560,
+ "accent": ["#1E5FA8", "#8DBDF2"],
+ "stack": [
+  {
+   "box": ["A notification arrives", "알림이 옴"],
+   "note": ["on your Android phone", "안드로이드 폰에"],
+   "look": "accent"
+  },
+  {
+   "arrow": ""
+  },
+  {
+   "box": ["Waits on the phone, encrypted", "폰에서 암호화해 대기"],
+   "note": ["until your receiver has taken it", "수신기가 받을 때까지"]
+  },
+  {
+   "arrow": ["sent to your address", "내 주소로 보냄"]
+  },
+  {
+   "box": ["Your receiver stores it", "내 수신기가 저장"],
+   "note": ["once, and answers “accepted”", "한 번만 저장하고 “accepted”로 답함"],
+   "look": "soft"
+  },
+  {
+   "cols": [
+    [
+     {
+      "arrow": ["rule: clear", "규칙이 clear"]
+     },
+     {
+      "box": ["Gone from the phone", "폰에서 지움"],
+      "note": ["only this notification", "그 알림 하나만"],
+      "look": "accent"
+     }
+    ],
+    [
+     {
+      "arrow": ["no rule", "규칙 없음"]
+     },
+     {
+      "box": ["Stays on the phone", "폰에 그대로 둠"],
+      "note": ["also when sending fails", "전송에 실패해도 그대로"],
+      "look": "dashed"
+     }
+    ]
+   ]
+  }
+ ]
+}
