@@ -16,13 +16,13 @@ uv run manage.py --help
 Gradle resolves the pinned Android API 26 and 35 SDK jars before JVM tests run. Robolectric
 loads those local jars in offline mode.
 
-Before server tests, start [DevServer](../../DevServer/README.md):
+Before server tests, start [DevServer](https://github.com/andre487/AndroidMessage487/blob/main/DevServer/README.md):
 `docker compose -f DevServer/compose.yaml up -d --wait --wait-timeout 300`.
 Use synthetic data: n8n retains request bodies in execution history.
 
 ## CI and reports
 
-[CI](../../.github/workflows/ci.yml) selects suites for pull requests. Repository Markdown skips all test suites.
+[CI](https://github.com/andre487/AndroidMessage487/blob/main/.github/workflows/ci.yml) selects suites for pull requests. Repository Markdown skips all test suites.
 Markdown packaged as an Android asset or resource runs Android checks and both emulator jobs.
 DevServer and n8n example changes run Python and server tests. Shared CI inputs and unknown paths run every suite.
 
@@ -37,11 +37,11 @@ CI uploads test/lint XML/HTML even after failure and retains APKs and emulator H
 `app/build/outputs/androidTest-results/connected/`; Android JVM XML is under `app/build/test-results/`.
 Python uses `unittest-xml-reporting`, Node its native reporter, Android Gradle JUnit XML.
 
-[test-reports.yml](../../.github/workflows/test-reports.yml) publishes each finished suite to
+[test-reports.yml](https://github.com/andre487/AndroidMessage487/blob/main/.github/workflows/test-reports.yml) publishes each finished suite to
 GitHub Checks and collapsible summaries. Internal jobs call it directly; fork PRs use trusted
 `workflow_run`. It parses artifacts without running PR code; missing XML cannot turn a failed
 job into success. Signed-release JVM results are separate.
-[pr-artifacts-description.yml](../../.github/workflows/pr-artifacts-description.yml) runs from
+[pr-artifacts-description.yml](https://github.com/andre487/AndroidMessage487/blob/main/.github/workflows/pr-artifacts-description.yml) runs from
 the default branch and updates only the marked APK-link block after successful CI, preserving
 other PR text and rejecting stale heads/runs. It neither executes PR code nor posts comments.
 Local success does not establish a GitHub CI result.

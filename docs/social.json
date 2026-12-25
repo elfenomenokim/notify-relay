@@ -1,6 +1,6 @@
 {
   "name": "notify-relay",
-  "sentence": "Android notification forwarding with receiver-controlled dismissal after delivery.",
+  "sentence": "Send your phone's notifications to your own server, and clear them only after it has them.",
   "tag": "KOTLIN · ANDROID 8+",
   "terminal": [
     "POST /webhook/notify-relay",

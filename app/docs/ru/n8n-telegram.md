@@ -72,9 +72,9 @@ if not chats:
 
 | Пример | Импорт |
 | --- | --- |
-| Только текст | [03-telegram-text.json](../../examples/n8n/workflows/03-telegram-text.json) |
-| Картинки на стандартных Telegram nodes | [04-telegram-images-standard.json](../../examples/n8n/workflows/04-telegram-images-standard.json) |
-| Rich Messages со всеми вложениями и прогрессом повторов | [05-telegram-images-advanced.json](../../examples/n8n/workflows/05-telegram-images-advanced.json) |
+| Только текст | [03-telegram-text.json](https://github.com/andre487/AndroidMessage487/blob/main/examples/n8n/workflows/03-telegram-text.json) |
+| Картинки на стандартных Telegram nodes | [04-telegram-images-standard.json](https://github.com/andre487/AndroidMessage487/blob/main/examples/n8n/workflows/04-telegram-images-standard.json) |
+| Rich Messages со всеми вложениями и прогрессом повторов | [05-telegram-images-advanced.json](https://github.com/andre487/AndroidMessage487/blob/main/examples/n8n/workflows/05-telegram-images-advanced.json) |
 
 В [полной инструкции по примерам](n8n-examples.md) описаны все пять уровней, включая два webhook
 без Telegram, контракт картинок, коллажи, дополнительную очистку ключей и ограничения.

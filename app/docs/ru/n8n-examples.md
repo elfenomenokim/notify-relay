@@ -11,13 +11,13 @@ Telegram необязателен. Каждый JSON содержит весь �
 
 | Уровень | Workflow для импорта | Результат | Зависимости |
 | --- | --- | --- | --- |
-| 1. Базовый: текстовый webhook | [01-webhook-text.json](../../examples/n8n/workflows/01-webhook-text.json) | Проверка события и ACK, без Telegram | Стандартные nodes |
-| 2. Базовый + картинки | [02-webhook-images.json](../../examples/n8n/workflows/02-webhook-images.json) | Текст и JPEG/PNG как binary-файлы n8n, без Telegram | Стандартные nodes |
-| 3. Telegram: базовый | [03-telegram-text.json](../../examples/n8n/workflows/03-telegram-text.json) | Форматированный текст, разбиение длинных сообщений | Стандартный Telegram node |
-| 4. Telegram: картинки на стандартных nodes | [04-telegram-images-standard.json](../../examples/n8n/workflows/04-telegram-images-standard.json) | Текст и отдельные фото/файлы | Только стандартные nodes |
-| 5. Telegram: расширенный | [05-telegram-images-advanced.json](../../examples/n8n/workflows/05-telegram-images-advanced.json) | Текст и все картинки в одном Rich Message, сохранение прогресса отправки | Наш node + Data Table, self-hosted n8n |
+| 1. Базовый: текстовый webhook | [01-webhook-text.json](https://github.com/andre487/AndroidMessage487/blob/main/examples/n8n/workflows/01-webhook-text.json) | Проверка события и ACK, без Telegram | Стандартные nodes |
+| 2. Базовый + картинки | [02-webhook-images.json](https://github.com/andre487/AndroidMessage487/blob/main/examples/n8n/workflows/02-webhook-images.json) | Текст и JPEG/PNG как binary-файлы n8n, без Telegram | Стандартные nodes |
+| 3. Telegram: базовый | [03-telegram-text.json](https://github.com/andre487/AndroidMessage487/blob/main/examples/n8n/workflows/03-telegram-text.json) | Форматированный текст, разбиение длинных сообщений | Стандартный Telegram node |
+| 4. Telegram: картинки на стандартных nodes | [04-telegram-images-standard.json](https://github.com/andre487/AndroidMessage487/blob/main/examples/n8n/workflows/04-telegram-images-standard.json) | Текст и отдельные фото/файлы | Только стандартные nodes |
+| 5. Telegram: расширенный | [05-telegram-images-advanced.json](https://github.com/andre487/AndroidMessage487/blob/main/examples/n8n/workflows/05-telegram-images-advanced.json) | Текст и все картинки в одном Rich Message, сохранение прогресса отправки | Наш node + Data Table, self-hosted n8n |
 
-[05-telegram-cleanup.json](../../examples/n8n/workflows/05-telegram-cleanup.json) — дополнительный
+[05-telegram-cleanup.json](https://github.com/andre487/AndroidMessage487/blob/main/examples/n8n/workflows/05-telegram-cleanup.json) — дополнительный
 workflow очистки для уровня 5, а не ещё один приёмник. Он импортируется выключенным и с **Dry Run**.
 Примеры рассчитаны на n8n 2.38.x. Уровни 1–4 не требуют установки нашего пакета.
 Для расширенного варианта нужен Telegram Bot API с [Rich Messages](https://core.telegram.org/bots/api#sendrichmessage) и файловыми блоками, версия 10.3+.
@@ -139,7 +139,7 @@ JPEG заменяет её белым. Лимиты по умолчанию: 3 �
 до Base64. Аватары и значки включаются независимо, по умолчанию выключены; число вложений они не
 расходуют, но общий байтовый бюджет делят со всеми. Отключение лимитов не отменяет конвертацию формата
 и защиту памяти/чтения входных данных. Для Sources также есть opt-in автоматического выбора новых
-обнаруженных приложений. Подробнее — [начальная настройка](../../README.md#getting-started) и экран Sources.
+обнаруженных приложений. Подробнее — [начальная настройка](https://github.com/andre487/AndroidMessage487/blob/main/README.md#getting-started) и экран Sources.
 
 У элемента `images` есть `mime_type`, `width`, `height`, `data_base64`, `kind` (`attachment`,
 `avatar`, `app_icon`) и `presentation` (`big_picture`, `gallery`, `file`). У старых изображений
@@ -154,8 +154,8 @@ MessagingStyle одного уведомления, а не Android album ID. Bi
 
 ## Проверка синтетическими данными
 
-[text.json](../../examples/n8n/payloads/text.json) подходит всем уровням,
-[images.json](../../examples/n8n/payloads/images.json) — уровням с картинками. PNG — синтетические цветные
+[text.json](https://github.com/andre487/AndroidMessage487/blob/main/examples/n8n/payloads/text.json) подходит всем уровням,
+[images.json](https://github.com/andre487/AndroidMessage487/blob/main/examples/n8n/payloads/images.json) — уровням с картинками. PNG — синтетические цветные
 прямоугольники. Из корня репозитория выполните запрос на **свой** Production URL:
 
 ```sh

@@ -65,7 +65,7 @@ The first configured version is `0.0.1` with `versionCode = 1`. Later releases m
 ## F-Droid
 
 Store descriptions, changelogs and artwork live in
-[`fastlane/metadata/android`](../../fastlane/metadata/android). Update both locales
+[`fastlane/metadata/android`](https://github.com/andre487/AndroidMessage487/tree/main/fastlane/metadata/android). Update both locales
 before tagging a release. The submission recipe is maintained in `fdroid/fdroiddata`,
 not duplicated in this repository. Pin each build to the full release commit SHA,
 use JDK 21, and compare against the versioned GitHub release APK with the expected

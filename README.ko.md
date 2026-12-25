@@ -1,108 +1,109 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/logo.svg" width="96" height="96" alt="폰 밖으로 화살표가 나가는 알림 종 아이콘">
+<img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/logo.svg" width="96" height="96" alt="Notify Relay 로고: 폰 밖으로 화살표가 나가는 종">
 
 # Notify Relay
 
-안드로이드 알림을 전달하고, 전달에 성공한 알림 중 지정한 앱의 알림만 지웁니다.
+**폰 알림을 내 서버로 보내고, 서버가 받은 것만 폰에서 지웁니다.**
 
-[English](README.md) · Kotlin · Android 8+
+[English](https://github.com/elfenomenokim/notify-relay/blob/main/README.md) · [설치](#설치) · [처음 쓰기](#처음-쓰기) · [참고 문서](https://github.com/elfenomenokim/notify-relay/blob/main/docs/ko/reference.md)
 
-[![MIT 라이선스](https://img.shields.io/github/license/elfenomenokim/notify-relay)](LICENSE)
-
-[설치](#설치) · [설정](#설정) · [왜 필요한가](#왜-필요한가) · [수신기](#수신기)
+[![tests](https://github.com/elfenomenokim/notify-relay/actions/workflows/tests.yml/badge.svg)](https://github.com/elfenomenokim/notify-relay/actions/workflows/tests.yml) [![license](https://img.shields.io/github/license/elfenomenokim/notify-relay)](https://github.com/elfenomenokim/notify-relay/blob/main/LICENSE)
 
 </div>
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/connection-dark.png">
-    <img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/connection-light.png" width="270" alt="예시 HTTPS 웹훅 주소와 가려진 토큰이 있는 Connection 화면">
+    <img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/connection-light.png" width="250" alt="예시 HTTPS 웹훅 주소와 가려진 토큰이 있는 Connection 화면">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/sources-dark.png">
-    <img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/sources-light.png" width="270" alt="알림 전달은 켜고 SMS는 끈 Sources 화면">
+    <img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/sources-light.png" width="250" alt="알림 전달은 켜고 SMS는 끈 Sources 화면">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/journal-dark.png">
-    <img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/journal-light.png" width="270" alt="웹훅이 받은 알림 세 건을 보여 주는 Journal 화면">
+    <img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/journal-light.png" width="250" alt="알림 세 건에 Accepted by webhook이 표시된 Journal 화면">
   </picture>
+  <br>
+  <sub>실제 화면입니다. 주소, 토큰, 알림은 지어낸 것입니다.</sub>
 </p>
 
-<p align="center"><sub>실제 기기에서 찍은 Connection, Sources, Journal 화면입니다. 주소와 토큰, 알림 세 건은 모두 예시이고 로컬 테스트 수신기가 받았습니다. 앱 이름은 원작 그대로 Message487로 표시됩니다.</sub></p>
+Notify Relay는 폰에 온 알림을 내가 운영하는 서버로 보내는 안드로이드 앱입니다. 어떤 앱의 알림을 지워도 되는지는 서버가 정하고, 폰은 서버가 받은 뒤에만 지웁니다.
 
-[Message487](https://github.com/andre487/AndroidMessage487)의 비공식 포크입니다. 화면과 재전송 대기열은 그대로 사용합니다.
-기존 웹훅 주소를 쓰면 원래 전달 설정도 바뀌지 않습니다.
+이럴 때 씁니다.
+
+- 서랍 속 공기계나 차에 둔 폰의 알림을 다른 곳에서 보고 싶을 때
+- 쌓이는 알림을 지우되, 서버에 남은 것만 지우고 싶을 때
+- 정해 둔 블루투스 기기에 폰이 연결된 시각을 기록할 때
+
+## 왜 쓰나
+
+- **서버가 받은 알림만 지웁니다.** 전송에 실패했거나 그 앱의 규칙이 없으면 알림은 폰에 그대로 남습니다.
+- **규칙은 서버에서 바꿉니다.** 폰을 만지지 않아도 15분쯤 안에 반영됩니다.
+- **통신이 끊기면 보관했다가 다시 보냅니다.** 못 보낸 알림은 암호화해 폰에 둡니다.
+- **바로 시험할 수 있습니다.** 패키지 설치가 필요 없는 파이썬 파일 하나짜리 수신기가 들어 있습니다.
+
+전달만 필요하면 이 앱의 바탕인 [Message487](https://github.com/andre487/AndroidMessage487)을 쓰세요. [다른 선택지](https://github.com/elfenomenokim/notify-relay/blob/main/docs/ko/reference.md#다른-도구)도 있습니다.
 
 ## 설치
 
-JDK 21, Android SDK 플랫폼 36, build-tools 36.0.0이 필요합니다.
+앱은 직접 빌드합니다. git, Python 3, JDK 21, Android SDK(platform 36, build-tools 36.0.0. `adb`는 SDK의 `platform-tools` 폴더에 있습니다), 그리고 [USB 디버깅](https://developer.android.com/studio/debug/dev-options)을 켠 안드로이드 8 이상 폰이 필요합니다.
 
 ```sh
-cd app
+git clone https://github.com/elfenomenokim/notify-relay
+cd notify-relay/app
 ./gradlew :app:assembleDebug
 adb install app/build/outputs/apk/debug/app-debug.apk
 ```
 
-계속 사용할 앱이라면 릴리스 APK를 직접 서명하세요. 이미 설치한 앱을
-업데이트할 때는 같은 서명 키가 필요합니다.
+Gradle이 SDK를 못 찾으면 `ANDROID_HOME`에 SDK 폴더를 지정하세요. 폰에는 원본 앱의 이름인 **Message487**로 표시됩니다.
 
-## 설정
+## 처음 쓰기
 
-1. Connection 화면에서 직접 관리하는 HTTPS 주소를 입력하세요. 경로는
-   `/webhook/notify-relay`이며, 수신기의 토큰도 함께 입력합니다.
-2. 저장한 다음 안드로이드의 알림 접근을 허용하고 Sources에서 **Notifications**를
-   켭니다. 이 전용 경로는 앱 선택 목록과 관계없이 안드로이드에서 전달받은
-   모든 알림의 텍스트를 보냅니다.
-3. Connection의 **Save and send test event**로 연결을 확인하세요. 무해한 알림으로
-   `keep`과 `clear`를 각각 확인하세요.
+**1. 위처럼 설치합니다.**
 
-알림에는 사적인 메시지가 포함될 수 있습니다. 본인 기기나 사용자가 동의한
-기기에서만 쓰고, 수신기는 허용된 사람만 접근할 수 있게 두세요. 안드로이드가
-내용을 가리거나 전달하지 않는 알림은 앱이 가져오지 못합니다. 시스템이
-지우지 못하게 한 알림과 그룹 요약 알림은 그대로 남습니다.
+**2. 컴퓨터에서 수신기를 켭니다.** `notify-relay/app` 폴더에서 실행하고, 출력된 토큰을 복사해 둡니다.
 
-## 왜 필요한가
+```sh
+cd ../examples
+export RELAY_TOKEN=$(python3 -c "import secrets; print(secrets.token_urlsafe(24))")
+echo $RELAY_TOKEN
+python3 receiver.py
+```
 
-Notify Relay는 처음부터 새로 만든 앱이 아니라 [Message487](https://github.com/andre487/AndroidMessage487)을 포크한 앱입니다. 알림을 웹훅으로 보내고, 대기열을 암호화하고, 실패하면 다시 보내는 기능은 원작에 이미 있습니다. 전달만 필요하면 원작을 쓰세요.
+PowerShell에서는 마지막 세 줄 대신 이렇게 실행합니다.
 
-전달만 하면 알림이 폰에도 그대로 남아 같은 내용을 두 번 보게 됩니다. 그렇다고 무조건 지우면 전달에 실패했을 때 알림을 잃습니다. 이 포크에서는 앱별로 지울지 말지를 수신기가 정하고, 폰은 수신기가 받았다고 답한 바로 그 알림만 지웁니다.
+```powershell
+$env:RELAY_TOKEN = python -c "import secrets; print(secrets.token_urlsafe(24))"
+echo $env:RELAY_TOKEN
+python receiver.py
+```
 
-| | Message487 | Notify Relay |
-| --- | --- | --- |
-| 웹훅 전달, 암호화 대기열, 재전송 | 있음 | 원작 그대로 |
-| 폰의 알림 지우기 | 없음 | 전달에 성공한 뒤 앱별로 |
-| 규칙을 정하는 곳 | — | 수신기의 `GET` 응답 |
-| 수신기가 멈췄거나 규칙이 없을 때 | — | 알림을 그대로 둠 |
-| 블루투스 연결·해제 기록 | 없음 | 선택 사항, 지정한 기기 이름만 |
-| 다른 웹훅 주소를 쓸 때 | 앱 선택 목록대로 | Message487과 같음 |
+**3. HTTPS 주소를 만듭니다.** 시험용으로는 [cloudflared](https://developers.cloudflare.com/tunnel/downloads/)를 다른 터미널에서 실행하면 됩니다. 잠깐 쓰는 공개 주소 `https://…trycloudflare.com`이 나옵니다.
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/diagrams/relay-flow.ko.dark.png">
-    <img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/diagrams/relay-flow.ko.light.png" width="560" alt="안드로이드 폰에 온 알림은 수신기가 받을 때까지 폰에서 암호화해 대기합니다. 수신기는 한 번만 저장하고 accepted로 답합니다. 규칙이 clear면 폰에서 그 알림 하나만 지우고, 규칙이 없거나 전송에 실패하면 그대로 둡니다.">
-  </picture>
-</p>
+```sh
+cloudflared tunnel --url http://127.0.0.1:8787
+```
 
-## 수신기
+**4. 앱을 연결합니다.** **Connection** 화면에 그 주소 뒤에 `/webhook/notify-relay`를 붙여 넣고 토큰을 입력합니다. **n8n confirmation** 스위치는 켠 채로(기본값) **Save and send test event**를 누릅니다. 그러면 수신기에 `stored test` 줄이 나오고 **Journal**에 **Accepted by webhook**이 뜹니다.
 
-같은 주소와 토큰으로 POST와 GET을 받습니다.
+**5. 전달을 켭니다.** 이때부터 인증번호와 개인 메시지를 포함한 모든 알림이 서버로 갑니다. **Sources**에서 **Notifications**를 켜고 알림 접근을 허용하세요. 알림은 `examples/events.jsonl`에 쌓이고, 폰에는 모두 그대로 남습니다.
 
-- POST: `source`, `title`, `text`, `occurred_at`, `event_id`를 읽습니다.
-  저장에 성공했거나 같은 ID가 이미 있을 때만
-  `{"status":"accepted","event_id":"…"}`를 반환합니다.
-- GET: `{"version":1,"rules":{"org.example.app":"clear"}}`처럼 돌려줍니다.
-  규칙이 없거나 새로 받아오지 못했으면 알림을 지우지 않습니다.
-  갱신 주기는 약 15분이고, 전달에 성공한 경우에만 해당 알림을 지웁니다.
+**6. 앱 하나를 지우도록 정합니다.** `events.jsonl`의 `source` 값이 그 앱의 패키지 이름입니다. `examples/rules.json`에 `{"com.example.shop": "clear"}`처럼 적으면, 길게는 15분쯤 뒤부터 그 앱의 새 알림이 서버에 저장된 다음 폰에서 지워집니다.
 
-### 블루투스 연결 기록
+## 알아 둘 것
 
-GET 응답에 `"bluetooth_devices":["Example stereo"]`를 추가하면 이름이 정확히
-일치하는 기기의 연결·해제를 기록합니다. 안드로이드가 묻는 경우 주변 기기
-접근을 허용하세요. 목록이 없거나 비어 있으면 블루투스 기록은 꺼집니다.
-연결이 끊겨도 마지막으로 받은 목록을 사용하며, 인터넷이 돌아오면 연결 당시
-시각을 담아 전송합니다. 이 기능만 쓸 기기에서는 알림과 SMS 전달을 꺼 두면
-됩니다. 블루투스 주소는 보내지 않습니다.
+- **안드로이드가 앱에 건네는 알림은 모두 보냅니다.** Sources에서 고르지 않은 앱의 알림까지 갑니다. 내 폰이나 주인이 동의한 폰에서만 쓰세요.
+- **위의 터널은 시험용입니다.** 누구나 접근할 수 있는 주소이고, 지나가는 내용을 Cloudflare가 볼 수 있습니다. 계속 쓰려면 직접 관리하는 HTTPS 주소를 쓰세요.
+- **"n8n confirmation"은 켜 두세요.** 끄면 서버가 저장하지 않았어도 성공 응답만으로 알림을 지울 수 있습니다.
+- **안드로이드가 일부 알림을 가리거나 늦출 수 있습니다.**
+- **이 방법은 디버그 빌드입니다.** 오래 쓰려면 [릴리스 빌드에 서명](https://github.com/elfenomenokim/notify-relay/blob/main/docs/ko/reference.md#릴리스-빌드)하세요.
 
-테스트는 `cd app && ./gradlew :app:testDebugUnitTest`로 실행합니다.
-원작의 저작권과 MIT 라이선스는 [LICENSE](LICENSE)에 있습니다.
+[수신기 규약, 블루투스, 릴리스 빌드, 한계](https://github.com/elfenomenokim/notify-relay/blob/main/docs/ko/reference.md) · [개인정보 처리(영문)](https://github.com/elfenomenokim/notify-relay/blob/main/app/PRIVACY.md) · [변경 내역](https://github.com/elfenomenokim/notify-relay/blob/main/CHANGELOG.md) · [기여하기](https://github.com/elfenomenokim/notify-relay/blob/main/CONTRIBUTING.md)
+
+---
+
+원하는 곳에서 알림을 받게 됐다면 별을 눌러 주세요. 다른 사람이 찾는 데 도움이 됩니다. 아쉬운 점은 [이슈로 알려 주세요](https://github.com/elfenomenokim/notify-relay/issues).
+
+[MIT](https://github.com/elfenomenokim/notify-relay/blob/main/LICENSE)

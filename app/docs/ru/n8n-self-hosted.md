@@ -8,7 +8,7 @@
 
 Инструкция для Message487 0.0.2 и новее, с Bearer-авторизацией. Нужен доступ к редактору n8n и HTTPS-адрес,
 доступный с телефона. Для локального Android-эмулятора используйте debug-сборку и
-[готовый DevServer](../../DevServer/README.md). Релизный APK не принимает HTTP-адреса.
+[готовый DevServer](https://github.com/andre487/AndroidMessage487/blob/main/DevServer/README.md). Релизный APK не принимает HTTP-адреса.
 
 ## Подготовьте сервер
 
@@ -23,12 +23,12 @@
 
 Если сервер обслуживает другой человек, попросите у него доступ к редактору и внешний
 адрес n8n. Пароль входа в редактор и токен веб-хука — разные настройки.
-[DevServer](../../DevServer/README.md) предназначен для локальной разработки;
+[DevServer](https://github.com/andre487/AndroidMessage487/blob/main/DevServer/README.md) предназначен для локальной разработки;
 не публикуйте его в интернете с тестовыми учётными данными.
 
 ## 1. Создайте принимающий workflow
 
-Быстрее всего импортировать [01-webhook-text.json](../../examples/n8n/workflows/01-webhook-text.json)
+Быстрее всего импортировать [01-webhook-text.json](https://github.com/andre487/AndroidMessage487/blob/main/examples/n8n/workflows/01-webhook-text.json)
 через **Import from File** в меню редактора n8n. Это готовый пример приёмника с
 проверкой базовых полей и подтверждением `event_id`. Импортируйте его как отдельный
 workflow; не заменяйте им рабочий сценарий с вашими действиями.

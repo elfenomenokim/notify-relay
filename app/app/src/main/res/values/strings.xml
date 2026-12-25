@@ -52,7 +52,7 @@
     <string name="destination_note">Queued events keep the recipient, token and confirmation mode used when they were captured.</string>
     <string name="sources_disclosure">Enabled sources send message text, notification images, source names and timestamps to your saved webhook. SMS also includes the sender. Both sources are off initially.</string>
     <string name="notifications_enabled">Notifications</string>
-    <string name="notifications_hint">Selected apps only. Ongoing notifications and group summaries are skipped.</string>
+    <string name="notifications_hint">With a /webhook/notify-relay address, every notification from every app is sent, one-time codes included. With any other address: selected apps only, without ongoing notifications and group summaries.</string>
     <string name="notification_access">Notification access settings</string>
     <string name="reconnect_listener">Reconnect listener</string>
     <string name="sms_enabled">Incoming SMS</string>

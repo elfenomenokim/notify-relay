@@ -10,7 +10,7 @@ Choose a guide based on where your n8n runs:
 | --- | --- |
 | I want to use a browser without running my own server | [n8n Cloud: step-by-step setup](n8n-cloud.md) |
 | n8n runs on my server or my organization's server | [Self-hosted n8n: setup and troubleshooting](n8n-self-hosted.md) |
-| I develop the app using an Android emulator | [Local DevServer](../../DevServer/README.md) |
+| I develop the app using an Android emulator | [Local DevServer](https://github.com/andre487/AndroidMessage487/blob/main/DevServer/README.md) |
 
 For beginners, we recommend **n8n Cloud**: n8n maintains the server and you configure
 it through the website. Cloud offers a trial and paid plans; see the current terms

@@ -12,7 +12,7 @@ specified in [Testing](testing.md).
 
 ## Current behavior and constraints
 
-[README](../../README.md) covers setup, capture, duplicate filters and delivery;
+[README](https://github.com/andre487/AndroidMessage487/blob/main/README.md) covers setup, capture, duplicate filters and delivery;
 [the receiver guide](n8n-self-hosted.md#4-inspect-received-data) defines event fields,
 and [image examples](n8n-examples.md#android-image-features-and-contract) cover media handling.
 [Privacy](../../PRIVACY.md) describes encryption, retention, backup exclusion and diagnostics;

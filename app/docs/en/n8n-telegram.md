@@ -71,9 +71,9 @@ See [getUpdates](https://core.telegram.org/bots/api#getupdates).
 
 | Example | Import |
 | --- | --- |
-| Text only | [03-telegram-text.json](../../examples/n8n/workflows/03-telegram-text.json) |
-| Images, built-in Telegram nodes | [04-telegram-images-standard.json](../../examples/n8n/workflows/04-telegram-images-standard.json) |
-| Rich Messages with all media and retry progress | [05-telegram-images-advanced.json](../../examples/n8n/workflows/05-telegram-images-advanced.json) |
+| Text only | [03-telegram-text.json](https://github.com/andre487/AndroidMessage487/blob/main/examples/n8n/workflows/03-telegram-text.json) |
+| Images, built-in Telegram nodes | [04-telegram-images-standard.json](https://github.com/andre487/AndroidMessage487/blob/main/examples/n8n/workflows/04-telegram-images-standard.json) |
+| Rich Messages with all media and retry progress | [05-telegram-images-advanced.json](https://github.com/andre487/AndroidMessage487/blob/main/examples/n8n/workflows/05-telegram-images-advanced.json) |
 
 See the [complete setup and verification guide](n8n-examples.md), including the two webhook-only
 levels, image contract, gallery/icon collages, optional cleanup and limitations.

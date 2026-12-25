@@ -52,7 +52,7 @@
     <string name="destination_note">События в очереди сохраняют адрес получателя, токен и режим подтверждения на момент приёма.</string>
     <string name="sources_disclosure">Включённые источники отправляют текст, изображения уведомлений, названия источников и время в сохранённый webhook. SMS также содержит отправителя. Оба источника изначально выключены.</string>
     <string name="notifications_enabled">Уведомления</string>
-    <string name="notifications_hint">Только выбранные приложения. Постоянные уведомления и сводки групп пропускаются.</string>
+    <string name="notifications_hint">С адресом /webhook/notify-relay отправляются все уведомления всех приложений, включая одноразовые коды. С любым другим адресом — только выбранные приложения, без постоянных уведомлений и сводок групп.</string>
     <string name="notification_access">Настройки доступа к уведомлениям</string>
     <string name="reconnect_listener">Переподключить слушатель</string>
     <string name="sms_enabled">Входящие SMS</string>

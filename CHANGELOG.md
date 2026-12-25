@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- The Sources screen now says that relay mode sends every notification from every app. It used to say "Selected apps only", which is true only for other webhook addresses.
+- Add `examples/receiver.py`, a small receiver for a first try, with tests.
+- README rewritten for a first-time user in English and Korean; the receiver protocol, Bluetooth, release build and limits moved to `docs/reference.md` and `docs/ko/reference.md`.
+
 - Preserve Message487's normal webhook behavior and use an explicit HTTPS
   endpoint for text-only notification relay mode.
 - Fetch package rules and dismiss only the successfully delivered, still-active

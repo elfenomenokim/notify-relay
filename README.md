@@ -1,126 +1,109 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/logo.svg" width="96" height="96" alt="A notification bell with an arrow leaving the phone">
+<img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/logo.svg" width="96" height="96" alt="Notify Relay logo: a bell with an arrow leaving the phone">
 
 # Notify Relay
 
-Android notification forwarding with receiver-controlled dismissal after delivery.
+**Send your phone's notifications to your own server, and clear them only after it has them.**
 
-[한국어](README.ko.md) · Kotlin · Android 8+
+[한국어](https://github.com/elfenomenokim/notify-relay/blob/main/README.ko.md) · [Install](#install) · [First use](#first-use) · [Reference](https://github.com/elfenomenokim/notify-relay/blob/main/docs/reference.md)
 
-[![MIT license](https://img.shields.io/github/license/elfenomenokim/notify-relay)](LICENSE)
-
-[Install](#install) · [Quick start](#quick-start) · [Why](#why) · [Receiver](#receiver)
+[![tests](https://github.com/elfenomenokim/notify-relay/actions/workflows/tests.yml/badge.svg)](https://github.com/elfenomenokim/notify-relay/actions/workflows/tests.yml) [![license](https://img.shields.io/github/license/elfenomenokim/notify-relay)](https://github.com/elfenomenokim/notify-relay/blob/main/LICENSE)
 
 </div>
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/connection-dark.png">
-    <img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/connection-light.png" width="270" alt="Connection screen with an example HTTPS webhook URL and a hidden token">
+    <img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/connection-light.png" width="250" alt="Connection screen with an example HTTPS webhook address and a hidden token">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/sources-dark.png">
-    <img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/sources-light.png" width="270" alt="Sources screen with notification forwarding switched on and SMS off">
+    <img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/sources-light.png" width="250" alt="Sources screen with notification forwarding on and SMS off">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/journal-dark.png">
-    <img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/journal-light.png" width="270" alt="Journal screen listing three notifications accepted by the webhook">
+    <img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/journal-light.png" width="250" alt="Journal screen with three notifications marked Accepted by webhook">
   </picture>
+  <br>
+  <sub>Real screens with a made-up address, token and notifications.</sub>
 </p>
 
-<p align="center"><sub>Connection, Sources and Journal on a real device. The address, the token and the three notifications are made up; a local test receiver accepted them. The app keeps its upstream name, Message487.</sub></p>
+Notify Relay is an Android app that posts your notifications to a server you run. That server also says which apps' notifications the phone may clear once they have arrived.
 
-Notify Relay is an unofficial fork of [Message487](https://github.com/andre487/AndroidMessage487), based on commit
-`eab80f37e9f4e968db6e67a6509ee3d5f19b856d`. It keeps Message487's UI and
-retry queue. Ordinary webhook URLs keep the original forwarding settings.
+Use it to:
+
+- read a spare or car phone's notifications somewhere else;
+- clear noisy notifications, but only after your server has them;
+- log when your phone connects to a Bluetooth device you name.
+
+## Why use it
+
+- **Clears only what arrived.** If sending fails, or there is no rule for an app, its notification stays on the phone.
+- **Your server decides.** Change a rule there; the phone picks it up within about 15 minutes.
+- **It waits out bad networks.** Unsent events sit encrypted on the phone and are retried.
+- **You can try it today.** A receiver is included: one Python file, no packages.
+
+Only need forwarding? Use [Message487](https://github.com/andre487/AndroidMessage487), the app this is built on. [Other choices](https://github.com/elfenomenokim/notify-relay/blob/main/docs/reference.md#other-tools).
 
 ## Install
 
-Use JDK 21, Android SDK platform 36 and build-tools 36.0.0.
+You build the app yourself. You need git, Python 3, JDK 21, the Android SDK (platform 36 and build-tools 36.0.0; `adb` is in its `platform-tools` folder), and a phone with Android 8 or later and [USB debugging](https://developer.android.com/studio/debug/dev-options) on.
 
 ```sh
-cd app
+git clone https://github.com/elfenomenokim/notify-relay
+cd notify-relay/app
 ./gradlew :app:assembleDebug
 adb install app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Build and sign your own release APK for long-term use. APKs signed by someone
-else do not replace an existing installation without the original signing key.
+If Gradle cannot find the SDK, set `ANDROID_HOME` to its folder. On the phone the app is called **Message487**, the name of the app it is built on.
 
-## Quick start
+## First use
 
-1. Set the existing Connection screen's URL to your own **HTTPS**
-   `/webhook/notify-relay` endpoint and set its bearer token.
-2. Save, grant Android's Notification access when prompted, and turn on
-   **Notifications** under Sources. This dedicated endpoint forwards all
-   notification callbacks Android delivers, irrespective of the app selection
-   list. It sends text only.
-3. Use Connection → **Save and send test event**. Then post a harmless notification. Verify a
-   `keep` notification remains visible before testing a `clear` rule.
+**1. Install it** as above.
 
-Only use this on your own device or one whose user knowingly opts in. Use an
-access-restricted receiver you control: notification titles and text can contain
-private messages. Standard Android notification access, pause and revocation
-controls still apply. Android can redact or withhold some notifications.
-Non-clearable notifications and group summaries remain visible.
+**2. Start the receiver** on your computer, from the `notify-relay/app` folder. Copy the token it prints.
 
-## Why
+```sh
+cd ../examples
+export RELAY_TOKEN=$(python3 -c "import secrets; print(secrets.token_urlsafe(24))")
+echo $RELAY_TOKEN
+python3 receiver.py
+```
 
-Notify Relay is a fork of [Message487](https://github.com/andre487/AndroidMessage487), not an app written from scratch. Message487 already forwards notifications to a webhook, encrypts its queue and retries. If forwarding is all you need, use the original.
+In PowerShell, use these instead of the last three lines:
 
-Forwarding leaves every notification on the phone, so you read it twice: once where you sent it and once in the shade. Clearing it blindly is worse, because a failed delivery would then lose it. This fork lets your receiver decide per app, and the phone clears a notification only after the receiver has accepted that exact one.
+```powershell
+$env:RELAY_TOKEN = python -c "import secrets; print(secrets.token_urlsafe(24))"
+echo $env:RELAY_TOKEN
+python receiver.py
+```
 
-| | Message487 | Notify Relay |
-| --- | --- | --- |
-| Forward to your webhook, encrypted queue, retries | yes | yes, unchanged |
-| Clear the notification on the phone | no | per app, after an accepted delivery |
-| Who sets the rule | — | your receiver, in its `GET` response |
-| Receiver down or no rule | — | the notification stays |
-| Bluetooth connect and disconnect log | no | optional, for device names you list |
-| Other webhook URLs | your app selection | the same behaviour as Message487 |
+**3. Give it an HTTPS address.** For a first test, run this in another terminal with [cloudflared](https://developers.cloudflare.com/tunnel/downloads/). It prints a temporary public `https://…trycloudflare.com` address.
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/diagrams/relay-flow.dark.png">
-    <img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/diagrams/relay-flow.light.png" width="560" alt="A notification arrives on your Android phone and waits there encrypted until your receiver has taken it. The receiver stores it once and answers accepted. With a clear rule only that notification is removed from the phone. Without a rule, or when sending fails, it stays.">
-  </picture>
-</p>
+```sh
+cloudflared tunnel --url http://127.0.0.1:8787
+```
 
-## Receiver
+**4. Connect the app.** On **Connection**, type that address followed by `/webhook/notify-relay`, and the token. Leave **n8n confirmation** on (it is by default) and tap **Save and send test event**. The receiver prints a `stored test` line and **Journal** shows **Accepted by webhook**.
 
-Use the same endpoint and bearer token for both requests:
+**5. Turn it on.** From now on every notification goes to the server, one-time codes and private messages too. On **Sources**, switch on **Notifications** and allow notification access. They reach `examples/events.jsonl`, and all of them stay on the phone.
 
-- `POST /webhook/notify-relay` consumes Message487's JSON (including
-  `source`, `title`, `text`, `occurred_at` and `event_id`).
-  Persist by `event_id` and return `{"status":"accepted","event_id":"…"}`
-  only on successful storage or an already stored ID.
-- `GET /webhook/notify-relay` returns
-  `{"version":1,"rules":{"org.example.app":"clear"}}`. Missing rules and failed
-  refreshes mean keep. The in-memory cache refreshes within the next WorkManager
-  interval (nominally 15 minutes), or when needed on delivery. Once a matching
-  notification is successfully delivered, only that posted instance is a
-  dismissal candidate. No usable rule or failed delivery means no dismissal.
+**6. Let one app's notifications clear.** Find its package name, the `source` value in `events.jsonl`, and write `examples/rules.json` like `{"com.example.shop": "clear"}`. After up to about 15 minutes, its new notifications leave the phone once the server has them.
 
-### Optional Bluetooth state logging
+## Before you use it
 
-Add an optional `"bluetooth_devices":["Example stereo"]` field to the GET
-response, alongside `rules`. Exact names match ACL connect/disconnect events.
-Grant Android's Nearby Devices permission when prompted. A missing or empty
-list disables Bluetooth capture; the last successful list for this receiver
-is cached so events can be queued even without a network connection.
-Notification forwarding and SMS can both stay off on a Bluetooth-only device.
+- **It forwards every notification Android hands it,** even from apps you did not pick on Sources. Use it on your own phone, or with the owner's consent.
+- **The tunnel above is for testing.** It is public, and Cloudflare can read what passes through. For daily use put your own HTTPS in front.
+- **Keep "n8n confirmation" on.** With it off, any success answer counts as arrived, so a notification can be cleared although the server did not store it.
+- **Android may hide or delay** some notifications.
+- **This is a debug build,** signed by your computer. For long-term use [build and sign a release](https://github.com/elfenomenokim/notify-relay/blob/main/docs/reference.md#release-build).
 
-Bluetooth POSTs use `type: "bt"`, `event: "connected" | "disconnected"`,
-`device_name`, `at` (original UTC timestamp), and `source_device` (Android model),
-plus `event_id` and `device_id`. They use the same ACK and encrypted retry queue
-as notifications. The app never sends the Bluetooth address.
+[Receiver protocol, Bluetooth, release build and limits](https://github.com/elfenomenokim/notify-relay/blob/main/docs/reference.md) · [Privacy](https://github.com/elfenomenokim/notify-relay/blob/main/app/PRIVACY.md) · [Changes](https://github.com/elfenomenokim/notify-relay/blob/main/CHANGELOG.md) · [Contributing](https://github.com/elfenomenokim/notify-relay/blob/main/CONTRIBUTING.md)
 
-The queued copy remains encrypted on the phone until successful delivery. The
-receiver is responsible for its own storage and retention.
+---
 
-## Development
+If your notifications now arrive where you want them, a star helps others find the app. Something missing? [Open an issue](https://github.com/elfenomenokim/notify-relay/issues).
 
-Run `cd app && ./gradlew :app:testDebugUnitTest :app:assembleDebug`. See
-[CONTRIBUTING.md](CONTRIBUTING.md). The upstream MIT terms and copyright
-notice are in [LICENSE](LICENSE).
+[MIT](https://github.com/elfenomenokim/notify-relay/blob/main/LICENSE)

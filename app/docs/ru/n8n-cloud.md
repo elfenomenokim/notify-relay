@@ -35,7 +35,7 @@ Telegram можно добавить после проверки подключ�
    для корректных запросов или **Reject** для некорректных.
 5. Назовите сценарий, например `Message487 — мой телефон`.
 
-Если импорт по URL недоступен, откройте [файл сценария](../../examples/n8n/workflows/01-webhook-text.json)
+Если импорт по URL недоступен, откройте [файл сценария](https://github.com/andre487/AndroidMessage487/blob/main/examples/n8n/workflows/01-webhook-text.json)
 на GitHub, скачайте его кнопкой **Download raw file**, затем выберите
 **⋯ → Import from File** в n8n. Редактировать содержимое файла не нужно.
 [Справка n8n по импорту](https://docs.n8n.io/build/manage-workflows/export-and-import).

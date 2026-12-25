@@ -11,13 +11,13 @@ Examples use generic placeholders and synthetic data, not an exported personal i
 
 | Level | Import workflow | Result | Requirements |
 | --- | --- | --- | --- |
-| 1. Basic: text webhook | [01-webhook-text.json](../../examples/n8n/workflows/01-webhook-text.json) | Validate text and return ACK; no Telegram | Built-in nodes |
-| 2. Basic + images | [02-webhook-images.json](../../examples/n8n/workflows/02-webhook-images.json) | Receive text and JPEG/PNG as n8n binary files; no Telegram | Built-in nodes |
-| 3. Telegram: text | [03-telegram-text.json](../../examples/n8n/workflows/03-telegram-text.json) | Formatted text, split when long | Built-in Telegram node |
-| 4. Telegram: standard images | [04-telegram-images-standard.json](../../examples/n8n/workflows/04-telegram-images-standard.json) | Text plus individual photos/files | Built-in nodes only |
-| 5. Telegram: advanced | [05-telegram-images-advanced.json](../../examples/n8n/workflows/05-telegram-images-advanced.json) | Text and all images in one Rich Message; saved retry progress | Our node + Data Table; self-hosted installation |
+| 1. Basic: text webhook | [01-webhook-text.json](https://github.com/andre487/AndroidMessage487/blob/main/examples/n8n/workflows/01-webhook-text.json) | Validate text and return ACK; no Telegram | Built-in nodes |
+| 2. Basic + images | [02-webhook-images.json](https://github.com/andre487/AndroidMessage487/blob/main/examples/n8n/workflows/02-webhook-images.json) | Receive text and JPEG/PNG as n8n binary files; no Telegram | Built-in nodes |
+| 3. Telegram: text | [03-telegram-text.json](https://github.com/andre487/AndroidMessage487/blob/main/examples/n8n/workflows/03-telegram-text.json) | Formatted text, split when long | Built-in Telegram node |
+| 4. Telegram: standard images | [04-telegram-images-standard.json](https://github.com/andre487/AndroidMessage487/blob/main/examples/n8n/workflows/04-telegram-images-standard.json) | Text plus individual photos/files | Built-in nodes only |
+| 5. Telegram: advanced | [05-telegram-images-advanced.json](https://github.com/andre487/AndroidMessage487/blob/main/examples/n8n/workflows/05-telegram-images-advanced.json) | Text and all images in one Rich Message; saved retry progress | Our node + Data Table; self-hosted installation |
 
-[05-telegram-cleanup.json](../../examples/n8n/workflows/05-telegram-cleanup.json) is an optional
+[05-telegram-cleanup.json](https://github.com/andre487/AndroidMessage487/blob/main/examples/n8n/workflows/05-telegram-cleanup.json) is an optional
 companion to level 5, not another receiving endpoint. It starts inactive and in **Dry Run**.
 Examples target n8n 2.38.x. Levels 1–4 use built-in nodes and do not require installing our package.
 The advanced example requires [Telegram Rich Messages](https://core.telegram.org/bots/api#sendrichmessage), including document blocks (10.3+).
@@ -135,7 +135,7 @@ JPEG uses white for transparent areas. Default limits are 3 attachments, 1024 px
 512 KiB combined, before Base64. Avatars and app icons have independent opt-ins, off by default;
 they do not consume attachment count but share the byte budget. Disabling output limits keeps
 format conversion and input/working-memory safeguards. Sources can opt in to discovering and
-selecting new applications automatically. See [capture setup](../../README.md#getting-started)
+selecting new applications automatically. See [capture setup](https://github.com/andre487/AndroidMessage487/blob/main/README.md#getting-started)
 and the Sources UI for details.
 
 Each `images` entry has `mime_type`, `width`, `height`, `data_base64`, `kind` (`attachment`,
@@ -151,8 +151,8 @@ respect image settings, and are deliberately exempt from phone content deduplica
 
 ## Verify with synthetic data
 
-Use [text.json](../../examples/n8n/payloads/text.json) for every level and
-[images.json](../../examples/n8n/payloads/images.json) for image-enabled levels. The PNGs are
+Use [text.json](https://github.com/andre487/AndroidMessage487/blob/main/examples/n8n/payloads/text.json) for every level and
+[images.json](https://github.com/andre487/AndroidMessage487/blob/main/examples/n8n/payloads/images.json) for image-enabled levels. The PNGs are
 synthetic colored rectangles. Set your own Production URL and token, then run from the repo root:
 
 ```sh

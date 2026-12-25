@@ -8,7 +8,7 @@ Installing on a phone? See [APK installation and Android restrictions](apk-insta
 
 This guide targets Message487 0.0.2 and later, with Bearer authentication. You need the n8n editor and an HTTPS endpoint
 reachable from your phone. For a local Android emulator, use the debug build and
-[DevServer](../../DevServer/README.md). Release APKs reject HTTP endpoints.
+[DevServer](https://github.com/andre487/AndroidMessage487/blob/main/DevServer/README.md). Release APKs reject HTTP endpoints.
 
 ## Prepare your server
 
@@ -23,12 +23,12 @@ forwarding should work outside your home network.
 
 If someone else manages the server, ask them for editor access and the external
 n8n address. The editor password and webhook token are separate settings.
-[DevServer](../../DevServer/README.md) is for local development; do not expose it
+[DevServer](https://github.com/andre487/AndroidMessage487/blob/main/DevServer/README.md) is for local development; do not expose it
 publicly with its bundled test credentials.
 
 ## 1. Create a receiving workflow
 
-Import [01-webhook-text.json](../../examples/n8n/workflows/01-webhook-text.json) using **Import from File**
+Import [01-webhook-text.json](https://github.com/andre487/AndroidMessage487/blob/main/examples/n8n/workflows/01-webhook-text.json) using **Import from File**
 in the editor menu. It validates basic fields and acknowledges the incoming `event_id`.
 Import a separate workflow rather than replacing an existing production workflow.
 

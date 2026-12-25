@@ -35,7 +35,7 @@ In n8n, an automation is called a **workflow** and its individual steps are call
    for valid requests or **Reject** for invalid ones.
 5. Name the workflow, for example `Message487 — my phone`.
 
-If URL import is unavailable, open the [workflow file](../../examples/n8n/workflows/01-webhook-text.json)
+If URL import is unavailable, open the [workflow file](https://github.com/andre487/AndroidMessage487/blob/main/examples/n8n/workflows/01-webhook-text.json)
 on GitHub, download it using **Download raw file**, then select
 **⋯ → Import from File** in n8n. You do not need to edit the file contents.
 [Official import guide](https://docs.n8n.io/build/manage-workflows/export-and-import).
