@@ -9,7 +9,7 @@
   <img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/diagrams/relay-flow.ko.light.png" width="560" alt="알림은 수신기가 받을 때까지 암호화해 폰에 둡니다. 수신기는 한 번만 저장하고 받았다고 답합니다. 지우라는 규칙이 있으면 그 알림만 지우고, 규칙이 없거나 전송에 실패하면 남깁니다.">
 </picture>
 
-규칙은 웹훅 주소가 HTTPS이고 경로가 정확히 `/webhook/notify-relay`일 때만 적용됩니다. 다른 주소는 Message487처럼 동작합니다. 고른 앱의 알림을 전달하고 아무것도 지우지 않습니다.
+웹훅 주소가 HTTPS이고 경로가 정확히 `/webhook/notify-relay`면 릴레이 방식으로 동작합니다. **Sources**에서 고른 앱이 없어도 모든 앱의 알림을 보냅니다. 다른 주소로 연결하면 Message487처럼 고른 앱의 알림만 보내고 아무것도 지우지 않습니다.
 
 ## 수신기
 
@@ -19,6 +19,16 @@
 - `GET`은 `{"version":1,"rules":{"org.example.app":"clear"}}`를 돌려줍니다. 값은 `clear` 또는 `keep`이고, 규칙이 없는 앱은 남깁니다. 폰은 약 15분이 지난 뒤 다음 전달 때 다시 묻습니다. 요청이 실패하면 아무것도 지우지 않습니다. 응답은 64KiB 이하입니다.
 
 전달했던 바로 그 알림일 때만 지웁니다. 진행 중 알림과 묶음 요약은 보내기는 해도 지우지 않습니다. 받은 내용을 얼마나 보관할지는 수신기 쪽 책임입니다.
+
+## 에뮬레이터에서 시험하기
+
+알림 접근을 허용한 뒤 시험 기기에 가짜 알림을 띄우세요. 안드로이드 에뮬레이터에서는 `emulator-5554`를 해당 기기의 ADB 일련번호로 바꿔 아래 명령을 실행하면 됩니다.
+
+```sh
+adb -s emulator-5554 shell 'cmd notification post -t "Relay example" relay-first-use "Synthetic notification"'
+```
+
+수신기에 `stored notification from Shell`이 찍히고 `examples/events.jsonl`에 `source`가 `com.android.shell`인 알림이 저장됩니다. **Journal**에서는 **Accepted by webhook**으로 표시됩니다.
 
 ## 블루투스 기록
 

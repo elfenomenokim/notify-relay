@@ -19,11 +19,11 @@
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/sources-dark.png">
-    <img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/sources-light.png" width="250" alt="알림 전달은 켜고 SMS는 끈 Sources 화면">
+    <img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/sources-light.png" width="250" alt="릴레이 방식에서는 모든 알림을 보낸다는 안내가 있는 Sources 화면. 알림은 켜고 SMS는 끈 상태">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/journal-dark.png">
-    <img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/journal-light.png" width="250" alt="알림 세 건에 Accepted by webhook이 표시된 Journal 화면">
+    <img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/journal-light.png" width="250" alt="시험 알림과 테스트 이벤트에 Accepted by webhook이 표시된 Journal 화면">
   </picture>
   <br>
   <sub>실제 화면입니다. 주소, 토큰, 알림은 지어낸 것입니다.</sub>
@@ -63,7 +63,7 @@ Gradle이 SDK를 못 찾으면 `ANDROID_HOME`에 SDK 폴더를 지정하세요. 
 
 **1. 위처럼 설치합니다.**
 
-**2. 컴퓨터에서 수신기를 켭니다.** `notify-relay/app` 폴더에서 실행하고, 출력된 토큰을 복사해 둡니다.
+**2. 수신기를 켭니다.** 컴퓨터의 `notify-relay/app` 폴더에서 아래 명령을 실행하세요. 화면에 나온 토큰은 4단계에서 씁니다.
 
 ```sh
 cd ../examples
@@ -86,11 +86,11 @@ python receiver.py
 cloudflared tunnel --url http://127.0.0.1:8787
 ```
 
-**4. 앱을 연결합니다.** **Connection** 화면에 그 주소 뒤에 `/webhook/notify-relay`를 붙여 넣고 토큰을 입력합니다. **n8n confirmation** 스위치는 켠 채로(기본값) **Save and send test event**를 누릅니다. 그러면 수신기에 `stored test` 줄이 나오고 **Journal**에 **Accepted by webhook**이 뜹니다.
+**4. 앱을 연결합니다.** **Connection**에서 기존 웹훅 주소를 지우고 3단계의 HTTPS 주소 뒤에 `/webhook/notify-relay`를 붙여 넣으세요. 토큰 앞에 `Bearer`는 붙이지 말고, **n8n confirmation**은 켜 둡니다. 아래로 내려 **Test message**의 **Save and send test event**를 누르세요. 수신기에 `stored test`가 찍히고 **Journal**에 **Accepted by webhook**이 뜨면 연결된 겁니다.
 
-**5. 전달을 켭니다.** 이때부터 인증번호와 개인 메시지를 포함한 모든 알림이 서버로 갑니다. **Sources**에서 **Notifications**를 켜고 알림 접근을 허용하세요. 알림은 `examples/events.jsonl`에 쌓이고, 폰에는 모두 그대로 남습니다.
+**5. 전달을 켭니다.** 이때부터 인증번호와 개인 메시지를 포함한 모든 알림이 서버로 갑니다. 공개 터널로 시험할 때는 개인 알림이 없는 기기를 쓰세요. **Sources**에서 **Notifications**를 켭니다. 안드로이드 설정에서 **Message487**을 열고 **알림 접근 허용**을 켠 뒤 **허용**을 누르세요. 앱으로 돌아와 [시험 알림을 띄우세요](https://github.com/elfenomenokim/notify-relay/blob/main/docs/ko/reference.md#에뮬레이터에서-시험하기). 수신기에 `stored notification`이 찍히고 `examples/events.jsonl`에 알림이 저장됩니다. 규칙이 없으면 기기의 알림은 그대로 남습니다.
 
-**6. 앱 하나를 지우도록 정합니다.** `events.jsonl`의 `source` 값이 그 앱의 패키지 이름입니다. `examples/rules.json`에 `{"com.example.shop": "clear"}`처럼 적으면, 길게는 15분쯤 뒤부터 그 앱의 새 알림이 서버에 저장된 다음 폰에서 지워집니다.
+**6. 앱 하나를 지우도록 정합니다.** 저장된 알림의 `source`가 앱의 패키지 이름입니다. `examples/rules.json`에 `{"com.example.shop": "clear"}`처럼 적으세요. 폰은 기존 규칙을 약 15분 동안 쓰고 그 뒤 처음 알림을 보낼 때 새 규칙을 확인합니다. 규칙에 맞는 새 알림은 수신기가 받았다고 답한 뒤에만 지웁니다.
 
 ## 알아 둘 것
 

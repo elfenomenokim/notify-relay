@@ -9,7 +9,7 @@
   <img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/diagrams/relay-flow.light.png" width="560" alt="A notification waits encrypted on the phone until your receiver has taken it. The receiver stores it once and answers accepted. With a clear rule only that notification is removed. Without a rule, or when sending fails, it stays.">
 </picture>
 
-The rules apply only when the webhook address is HTTPS and its path is exactly `/webhook/notify-relay`. Any other address behaves as in Message487: it forwards the apps you select and clears nothing.
+Relay mode requires an HTTPS webhook whose path is exactly `/webhook/notify-relay`. It forwards notifications from every app, even with nothing selected on **Sources**. Any other address behaves as in Message487: it forwards the apps you select and clears nothing.
 
 ## Receiver
 
@@ -19,6 +19,16 @@ Both requests use the same address and `Authorization: Bearer <token>`. The app 
 - `GET` returns `{"version":1,"rules":{"org.example.app":"clear"}}`. Values are `clear` or `keep`; an app with no rule is kept. The phone asks again after about 15 minutes, when it next delivers; if the request fails, nothing is cleared. The answer is at most 64 KiB.
 
 A notification is cleared only if it is still the same one that was delivered. Ongoing notifications and group summaries are forwarded but never cleared. Your receiver is responsible for how long it keeps what it stores.
+
+## Emulator check
+
+After granting notification access, post a made-up notification on your test device. On an Android emulator, replace `emulator-5554` with its ADB serial and run:
+
+```sh
+adb -s emulator-5554 shell 'cmd notification post -t "Relay example" relay-first-use "Synthetic notification"'
+```
+
+The example receiver logs `stored notification from Shell`, and `examples/events.jsonl` gets a notification with `source` set to `com.android.shell`. In **Journal** it appears as **Accepted by webhook**.
 
 ## Bluetooth log
 

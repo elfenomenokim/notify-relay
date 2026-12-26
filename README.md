@@ -19,11 +19,11 @@
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/sources-dark.png">
-    <img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/sources-light.png" width="250" alt="Sources screen with notification forwarding on and SMS off">
+    <img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/sources-light.png" width="250" alt="Sources screen explaining that relay mode sends every notification, with Notifications on and SMS off">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/journal-dark.png">
-    <img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/journal-light.png" width="250" alt="Journal screen with three notifications marked Accepted by webhook">
+    <img src="https://raw.githubusercontent.com/elfenomenokim/notify-relay/main/docs/screenshots/journal-light.png" width="250" alt="Journal screen with sample events marked Accepted by webhook">
   </picture>
   <br>
   <sub>Real screens with a made-up address, token and notifications.</sub>
@@ -63,7 +63,7 @@ If Gradle cannot find the SDK, set `ANDROID_HOME` to its folder. On the phone th
 
 **1. Install it** as above.
 
-**2. Start the receiver** on your computer, from the `notify-relay/app` folder. Copy the token it prints.
+**2. Start the receiver.** On your computer, run this from `notify-relay/app`. Keep the generated token for step 4.
 
 ```sh
 cd ../examples
@@ -86,11 +86,11 @@ python receiver.py
 cloudflared tunnel --url http://127.0.0.1:8787
 ```
 
-**4. Connect the app.** On **Connection**, type that address followed by `/webhook/notify-relay`, and the token. Leave **n8n confirmation** on (it is by default) and tap **Save and send test event**. The receiver prints a `stored test` line and **Journal** shows **Accepted by webhook**.
+**4. Connect the app.** On **Connection**, replace the webhook URL with the HTTPS address from step 3 followed by `/webhook/notify-relay`. Enter the token without `Bearer` and leave **n8n confirmation** on. Scroll to **Test message** and tap **Save and send test event**. Check for `stored test` in the receiver terminal and **Accepted by webhook** in **Journal**.
 
-**5. Turn it on.** From now on every notification goes to the server, one-time codes and private messages too. On **Sources**, switch on **Notifications** and allow notification access. They reach `examples/events.jsonl`, and all of them stay on the phone.
+**5. Turn it on.** From now on every notification goes to the server, one-time codes and private messages too. For the public tunnel, use a device without personal notifications. On **Sources**, switch on **Notifications**. In Android settings, open **Message487**, switch on **Allow notification access**, and confirm **Allow**. Return to the app and [post a test notification](https://github.com/elfenomenokim/notify-relay/blob/main/docs/reference.md#emulator-check). The receiver logs `stored notification` and saves it to `examples/events.jsonl`. Without a rule, it stays on the device.
 
-**6. Let one app's notifications clear.** Find its package name, the `source` value in `events.jsonl`, and write `examples/rules.json` like `{"com.example.shop": "clear"}`. After up to about 15 minutes, its new notifications leave the phone once the server has them.
+**6. Let one app's notifications clear.** Find its package name in the event's `source` field and write `examples/rules.json` like `{"com.example.shop": "clear"}`. The phone checks for updated rules on the next delivery after the cached rules expire (about 15 minutes). It clears matching new notifications only after the receiver accepts them.
 
 ## Before you use it
 
